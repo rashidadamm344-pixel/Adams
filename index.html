@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Africa's Warm Heart</title><style>
+body {margin:0;font-family:'Segoe UI',sans-serif;background:#000;color:white;}
+header {background:#0a5c36;text-align:center;padding:20px;font-size:30px;font-weight:bold;}
+#searchBar {width:90%;margin:20px auto;display:block;padding:12px;font-size:16px;border-radius:8px;border:none;}
+.places {display:flex;flex-wrap:wrap;justify-content:center;}
+.card {margin:15px;width:320px;border-radius:12px;overflow:hidden;position:relative;color:white;}
+.card video {width:100%;height:220px;object-fit:cover;}
+.card-content {padding:15px;background:rgba(0,0,0,0.6);}
+button {background:#0a5c36;color:white;border:none;padding:10px;border-radius:6px;cursor:pointer;margin-top:8px;width:100%;}
+.whatsapp-btn {position:absolute;bottom:10px;right:10px;background:#25D366;padding:10px;border-radius:50px;cursor:pointer;}
+
+/* Auth */
+#authBox {max-width:400px;margin:40px auto;background:#111;padding:20px;border-radius:10px;}
+input {width:100%;padding:10px;margin:10px 0;border:none;border-radius:6px;}
+
+</style></head><body><header>🌍 EXPLORE AFRICA'S WARM HEART</header><div id="authBox">
+<h2>Login / Register</h2>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+</div><div id="main" style="display:none;">
+<input type="text" id="searchBar" placeholder="Search places..." onkeyup="searchPlaces()"><div class="places"><div class="card" data-name="lake malawi">
+<video src="https://www.w3schools.com/html/mov_bbb.mp4" autoplay muted loop></video>
+<div class="card-content">
+<h3>Lake Malawi</h3>
+<p>Crystal clear lake, beaches and water activities.</p>
+<button onclick="openMap('Lake Malawi, Malawi')">View Location</button>
+</div>
+<button class="whatsapp-btn" onclick="sendWA('Lake Malawi')">Chat</button>
+</div><div class="card" data-name="mount mulanje">
+<video src="https://www.w3schools.com/html/movie.mp4" autoplay muted loop></video>
+<div class="card-content">
+<h3>Mount Mulanje</h3>
+<p>Adventure mountain with hiking and waterfalls.</p>
+<button onclick="openMap('Mount Mulanje, Malawi')">View Location</button>
+</div>
+<button class="whatsapp-btn" onclick="sendWA('Mount Mulanje')">Chat</button>
+</div></div>
+</div><script>
+let user=null;
+
+function register(){
+  let email=document.getElementById('email').value;
+  let pass=document.getElementById('password').value;
+  localStorage.setItem(email,pass);
+  alert('Registered successfully');
+}
+
+function login(){
+  let email=document.getElementById('email').value;
+  let pass=document.getElementById('password').value;
+
+  if(localStorage.getItem(email)===pass){
+    user=email;
+    document.getElementById('authBox').style.display='none';
+    document.getElementById('main').style.display='block';
+  }else{
+    alert('Wrong login');
+  }
+}
+
+function sendWA(place){
+  if(!user){alert('Login first');return;}
+  let msg=`Hello, I am ${user} interested in ${place}`;
+  window.open(`https://wa.me/265890423353?text=${encodeURIComponent(msg)}`);
+}
+
+function searchPlaces(){
+  let input=document.getElementById('searchBar').value.toLowerCase();
+  let cards=document.querySelectorAll('.card');
+  cards.forEach(c=>{
+    let name=c.getAttribute('data-name');
+    c.style.display=name.includes(input)?'block':'none';
+  });
+}
+
+function openMap(place){
+  window.open('https://www.google.com/maps/search/'+place);
+}
+</script></body>
+  </html>
